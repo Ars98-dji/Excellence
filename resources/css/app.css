@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+    /* Espresso, terracotta and saffron. Token names are shared with the other demo apps. */
+    --color-ink: #1d1a16;
+    --color-ink-soft: #2f2a24;
+    --color-brass: #a5541f;
+    --color-brass-light: #d9a35b;
+    --color-paper: #faf7f2;
+    --color-sand: #f2ebe0;
+    --color-line: #e8dfd2;
+
+    --color-success: #2f7a55;
+    --color-warning: #b7791f;
+    --color-danger: #b4372f;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-paper text-slate-800 font-sans;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+    h1, h2, h3 {
+        @apply font-display font-semibold text-ink;
+        letter-spacing: -0.005em;
+        line-height: 1.08;
+    }
+    ::selection {
+        @apply bg-brass-light/40;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brass;
+    }
+}
+
+@utility container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-brass;
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
