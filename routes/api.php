@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\RestaurantController;
@@ -13,6 +14,7 @@ Route::get('restaurant', [RestaurantController::class, 'info']);
 Route::get('menu', [RestaurantController::class, 'menu']);
 Route::get('order-options', [RestaurantController::class, 'orderOptions']);
 Route::get('availability', [RestaurantController::class, 'availability']);
+Route::post('chat', ChatController::class)->middleware('throttle:chat');
 
 Route::get('reservations/{reservation}', [ReservationController::class, 'show']);
 Route::get('orders/{order}', [OrderController::class, 'show']);

@@ -10,6 +10,7 @@ import Logo from './Logo';
 import LanguageSwitch from './LanguageSwitch';
 import { ButtonLink } from '@/components/ui/Button';
 import CartDrawer from '@/components/order/CartDrawer';
+import ChatAssistant from '@/components/ChatAssistant';
 import OpeningHours from '@/components/order/OpeningHours';
 
 const PORTFOLIO = 'https://arsene-djivoedo.vercel.app';
@@ -145,6 +146,7 @@ export default function PublicLayout() {
             <main id="main" className="flex-1"><Outlet /></main>
             <Footer />
             <CartDrawer />
+            <ChatAssistant />
         </div>
     );
 }

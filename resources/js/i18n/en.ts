@@ -397,6 +397,20 @@ const en: Messages = {
         notFoundText: 'This page does not exist or has moved.',
         home: 'Back to home',
     },
+    chat: {
+        open: 'Ask a question',
+        title: 'L’Excellence assistant',
+        subtitle: 'Menu, hours, delivery, bookings',
+        welcome: 'Hello! I can help with the menu, opening hours, delivery or a booking. What can I do for you?',
+        suggestions: ['Which dishes are vegetarian?', 'Are you open on Sunday?', 'Do you deliver to Fidjrossè?', 'A table for 4 tonight?'],
+        placeholder: 'Type your question…',
+        send: 'Send',
+        close: 'Close the assistant',
+        reset: 'New conversation',
+        thinking: 'The assistant is typing…',
+        error: 'Unable to answer right now. Try again in a moment or call us.',
+        disclaimer: 'AI-generated answers based on the restaurant’s information.',
+    },
 };
 
 export default en;

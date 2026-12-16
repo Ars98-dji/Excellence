@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'chat_unavailable' => "L’assistant n’est pas disponible pour le moment. Appelez-nous au +229 01 97 11 22 33.",
+    'chat_busy' => "L’assistant a reçu beaucoup de questions aujourd’hui. Réessayez demain ou appelez-nous au +229 01 97 11 22 33.",
     'meta_title' => "L'Excellence · Restaurant à Cotonou · Réservation et livraison",
     'meta_description' => "Cuisine d'auteur entre Bénin et France. Réservez une table, commandez en livraison ou à emporter, payez par Mobile Money ou PayPal.",
     'order' => [

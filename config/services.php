@@ -48,4 +48,11 @@ return [
         'mode' => env('PAYPAL_MODE', 'sandbox'),
     ],
 
+    // Website assistant (free tier of the Gemini API). https://ai.google.dev/gemini-api/docs
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'models' => array_filter(explode(',', env('GEMINI_MODELS', 'gemini-3.1-flash-lite,gemini-flash-lite-latest'))),
+        'daily_limit' => (int) env('CHAT_DAILY_LIMIT', 400),
+    ],
+
 ];

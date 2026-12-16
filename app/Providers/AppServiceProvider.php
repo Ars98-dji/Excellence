@@ -27,6 +27,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-restaurant', fn (User $user) => $user->isAdmin());
 
         RateLimiter::for('forms', fn (Request $request) => Limit::perMinute(8)->by($request->ip()));
+        RateLimiter::for('chat', fn (Request $request) => [
+            Limit::perMinute(6)->by($request->ip()),
+            Limit::perDay(40)->by($request->ip()),
+        ]);
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
     }
 }

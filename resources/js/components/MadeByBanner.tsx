@@ -34,7 +34,7 @@ function recentlyDismissed() {
     return Date.now() - at < HIDE_FOR_MS;
 }
 
-export default function MadeByBanner({ siteName, hideOn }: { siteName: string; hideOn?: RegExp }) {
+export default function MadeByBanner({ siteName, hideOn, besideChat }: { siteName: string; hideOn?: RegExp; besideChat?: boolean }) {
     const { i18n } = useTranslation();
     const { pathname } = useLocation();
     const [visible, setVisible] = useState(false);
@@ -56,7 +56,7 @@ export default function MadeByBanner({ siteName, hideOn }: { siteName: string; h
     return (
         <aside
             aria-label={text.title}
-            className="fixed bottom-3 left-3 right-3 z-40 rounded-xl border border-white/10 bg-neutral-900 p-4 text-white shadow-2xl sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-sm"
+            className={`fixed bottom-3 left-3 ${besideChat ? 'right-20' : 'right-3'} z-40 rounded-xl border border-white/10 bg-neutral-900 p-4 text-white shadow-2xl sm:right-auto sm:bottom-5 sm:left-5 sm:max-w-sm`}
         >
             <button
                 type="button"

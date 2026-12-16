@@ -395,6 +395,20 @@ const fr = {
         notFoundText: 'Cette page n’existe pas ou a été déplacée.',
         home: 'Retour à l’accueil',
     },
+    chat: {
+        open: 'Poser une question',
+        title: 'Assistant de L’Excellence',
+        subtitle: 'Carte, horaires, livraison, réservation',
+        welcome: 'Bonjour ! Je peux vous renseigner sur la carte, les horaires, la livraison ou une réservation. Que puis-je faire pour vous ?',
+        suggestions: ['Quels plats végétariens avez-vous ?', 'Vous êtes ouverts dimanche ?', 'Vous livrez à Fidjrossè ?', 'Une table pour 4 ce soir ?'],
+        placeholder: 'Écrivez votre question…',
+        send: 'Envoyer',
+        close: 'Fermer l’assistant',
+        reset: 'Nouvelle conversation',
+        thinking: 'L’assistant écrit…',
+        error: 'Impossible de répondre pour le moment. Réessayez dans un instant ou appelez-nous.',
+        disclaimer: 'Réponses générées par IA à partir des informations du restaurant.',
+    },
 };
 
 export default fr;

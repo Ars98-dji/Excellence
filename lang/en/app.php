@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'chat_unavailable' => "The assistant is not available right now. Call us on +229 01 97 11 22 33.",
+    'chat_busy' => "The assistant has had a lot of questions today. Try again tomorrow or call us on +229 01 97 11 22 33.",
     'meta_title' => "L'Excellence · Restaurant in Cotonou · Book a table, order delivery",
     'meta_description' => 'Chef-driven cuisine between Benin and France. Book a table, order delivery or pickup, pay with Mobile Money or PayPal.',
     'order' => [

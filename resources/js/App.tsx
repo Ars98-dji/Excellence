@@ -78,7 +78,7 @@ export default function App() {
                     </Route>
                 </Routes>
             </Suspense>
-            <MadeByBanner siteName="L'Excellence" hideOn={/^\/checkout/} />
+            <MadeByBanner siteName="L'Excellence" hideOn={/^\/checkout/} besideChat />
         </>
     );
 }
