@@ -12,7 +12,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import CartDrawer from '@/components/order/CartDrawer';
 import OpeningHours from '@/components/order/OpeningHours';
 
-const PORTFOLIO = 'https://arsenedjivoedo.vercel.app';
+const PORTFOLIO = 'https://arsene-djivoedo.vercel.app';
 
 const links = [
     { to: '/menu', key: 'nav.menu' },

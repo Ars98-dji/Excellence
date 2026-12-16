@@ -6,7 +6,7 @@ A full-stack website for a restaurant in Cotonou: online table booking with a de
 delivery and pickup ordering with live tracking, payments by **Mobile Money (FedaPay)** and **PayPal**,
 and a back office with a kitchen board.
 
-> Demo project by **[Arsène Djivoedo](https://arsenedjivoedo.vercel.app)**. The restaurant, dishes and orders are fictional.
+> Demo project by **[Arsène Djivoedo](https://arsene-djivoedo.vercel.app)**. The restaurant, dishes and orders are fictional.
 > Back-office login: `demo@lexcellence-restaurant.com` / `demo2026` (data resets every 24 h).
 
 ## Features

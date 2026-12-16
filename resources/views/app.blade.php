@@ -24,7 +24,7 @@
             '@type' => 'Person',
             'name' => 'Arsène Djivoedo',
             'jobTitle' => 'Développeur web full-stack',
-            'url' => 'https://arsenedjivoedo.vercel.app',
+            'url' => 'https://arsene-djivoedo.vercel.app',
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <link rel="canonical" href="{{ url()->current() }}">
