@@ -105,9 +105,6 @@ export default function DashboardLayout() {
                         </button>
                     </div>
                 </header>
-                {user?.is_demo && (
-                    <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs text-amber-900 sm:px-6">{t('dashboard.demoBanner')}</div>
-                )}
                 <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
                     <Outlet />
                 </main>

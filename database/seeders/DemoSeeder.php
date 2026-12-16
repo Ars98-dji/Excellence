@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Support\Schedule;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 /**
  * Demo content for the public showcase. Dates are relative to "now" so the
@@ -39,9 +40,9 @@ class DemoSeeder extends Seeder
     {
         mt_srand(2026);
 
-        User::updateOrCreate(['email' => config('demo.email')], [
-            'name' => 'Gérant (démo)',
-            'password' => config('demo.password'),
+        User::updateOrCreate(['email' => config('admin.email')], [
+            'name' => 'Gérant',
+            'password' => config('admin.password') ?: Str::random(40),
             'role' => User::ROLE_ADMIN,
         ]);
 

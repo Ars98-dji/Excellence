@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ReservationController;
@@ -34,6 +35,8 @@ Route::post('payments/{payment}/demo', [PaymentReturnController::class, 'demoCom
 Route::get('session', [AuthController::class, 'session']);
 Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('logout', [AuthController::class, 'logout'])->middleware('auth');
+Route::post('forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:password');
+Route::post('reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:password');
 
 // Back office
 Route::middleware('auth')->prefix('admin')->group(function () {

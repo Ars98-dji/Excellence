@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Support\DemoReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /** Session (cookie) authentication: the SPA is served from the same domain. */
@@ -19,16 +20,22 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        // Locks one e-mail from one address after repeated failures (the route is also throttled per IP).
+        $key = 'login:'.Str::lower($credentials['email']).'|'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, config('admin.max_attempts'))) {
+            $seconds = RateLimiter::availableIn($key);
+            throw ValidationException::withMessages(['email' => __('auth.locked', ['minutes' => (int) ceil($seconds / 60)])]);
+        }
+
         if (! Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::hit($key, config('admin.lock_minutes') * 60);
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
+        RateLimiter::clear($key);
 
         $request->session()->regenerate();
         $user = $request->user();
 
-        if ($user->isDemo()) {
-            DemoReset::runIfDue();
-        }
 
         return response()->json(['user' => $this->present($user)]);
     }
@@ -62,7 +69,6 @@ class AuthController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'role' => $user->role,
-            'is_demo' => $user->isDemo(),
         ];
     }
 }

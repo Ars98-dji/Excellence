@@ -13,6 +13,8 @@ const OrderTracking = lazy(() => import('@/pages/public/OrderTracking'));
 const ReservationTracking = lazy(() => import('@/pages/public/ReservationTracking'));
 const DemoCheckout = lazy(() => import('@/pages/public/DemoCheckout'));
 const Login = lazy(() => import('@/pages/public/Login'));
+const ForgotPassword = lazy(() => import('@/pages/public/ForgotPassword'));
+const ResetPassword = lazy(() => import('@/pages/public/ResetPassword'));
 const NotFound = lazy(() => import('@/pages/public/NotFound'));
 
 const DashboardLayout = lazy(() => import('@/components/layout/DashboardLayout'));
@@ -61,6 +63,8 @@ export default function App() {
                         <Route path="order/:code" element={<OrderTracking />} />
                         <Route path="reservation/:code" element={<ReservationTracking />} />
                         <Route path="login" element={<Login />} />
+                        <Route path="forgot-password" element={<ForgotPassword />} />
+                        <Route path="reset-password" element={<ResetPassword />} />
                         <Route path="*" element={<NotFound />} />
                     </Route>
 

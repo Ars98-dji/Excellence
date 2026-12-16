@@ -15,7 +15,7 @@ Route::get('install', InstallController::class)->middleware('throttle:5,1');
 
 Route::get('sitemap.xml', SitemapController::class);
 Route::get('robots.txt', fn () => response(
-    "User-agent: *\nDisallow: /dashboard\nDisallow: /api/\nDisallow: /login\nDisallow: /install\n\nSitemap: ".url('sitemap.xml')."\n",
+    "User-agent: *\nDisallow: /dashboard\nDisallow: /api/\nDisallow: /login\nDisallow: /forgot-password\nDisallow: /reset-password\nDisallow: /install\n\nSitemap: ".url('sitemap.xml')."\n",
     200,
     ['Content-Type' => 'text/plain; charset=UTF-8'],
 ));

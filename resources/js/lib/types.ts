@@ -5,7 +5,6 @@ export interface User {
     name: string;
     email: string;
     role: 'admin' | 'staff';
-    is_demo: boolean;
 }
 
 export type DishTag = 'signature' | 'vegetarian' | 'spicy' | 'gluten_free' | 'new';

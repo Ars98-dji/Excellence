@@ -21,7 +21,7 @@ class BackOfficeTest extends TestCase
     {
         parent::setUp();
         $this->seed(DemoSeeder::class);
-        $this->manager = User::where('email', config('demo.email'))->first();
+        $this->manager = User::where('email', config('admin.email'))->first();
         $this->staff = User::create(['name' => 'Cuisine', 'email' => 'cuisine@example.com', 'password' => 'secret123', 'role' => User::ROLE_STAFF]);
     }
 
@@ -41,9 +41,9 @@ class BackOfficeTest extends TestCase
     public function test_kitchen_flow_depends_on_order_type(): void
     {
         $this->actingAs($this->staff);
-        $delivery = Order::where('type', 'delivery')->where('status', 'ready')->first()
-            ?? tap(Order::where('type', 'delivery')->where('status', 'preparing')->first())->update(['status' => 'ready']);
-        $pickup = Order::where('type', 'pickup')->where('status', 'ready')->first();
+        // Seeded statuses are random: set the two orders under test explicitly.
+        $delivery = tap(Order::where('type', 'delivery')->firstOrFail())->update(['status' => 'ready']);
+        $pickup = tap(Order::where('type', 'pickup')->firstOrFail())->update(['status' => 'ready']);
 
         $this->postJson("/api/admin/orders/{$delivery->id}/advance")->assertJsonPath('data.status', 'out_for_delivery');
         $this->postJson("/api/admin/orders/{$pickup->id}/advance")->assertJsonPath('data.status', 'completed');
@@ -86,12 +86,4 @@ class BackOfficeTest extends TestCase
         $this->getJson('/api/menu', ['X-Locale' => 'en'])->assertJsonPath('data.0.dishes.0.name', 'Salad of the day');
     }
 
-    public function test_demo_login_and_reset(): void
-    {
-        Order::query()->delete();
-        \Illuminate\Support\Facades\Cache::forget('demo:last_reset');
-
-        $this->postJson('/api/login', ['email' => config('demo.email'), 'password' => config('demo.password')])->assertOk()->assertJsonPath('user.is_demo', true);
-        $this->assertGreaterThan(20, Order::count());
-    }
 }

@@ -55,4 +55,9 @@ return [
         'daily_limit' => (int) env('CHAT_DAILY_LIMIT', 400),
     ],
 
+    // Transactional e-mail (free plan: 300 e-mails a day). https://app.brevo.com/settings/keys/api
+    'brevo' => [
+        'key' => env('BREVO_API_KEY'),
+    ],
+
 ];
