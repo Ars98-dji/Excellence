@@ -37,7 +37,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const [lines, setLines] = useState<CartLine[]>(load);
     const [open, setOpen] = useState(false);
 
-    useEffect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(lines)), [lines]);
+    useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(lines)); }, [lines]);
 
     const setQuantity = useCallback((dishId: number, quantity: number) => {
         setLines((current) => {

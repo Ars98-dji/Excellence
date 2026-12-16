@@ -42,7 +42,7 @@ function Header() {
     const [open, setOpen] = useState(false);
     const { pathname } = useLocation();
 
-    useEffect(() => setOpen(false), [pathname]);
+    useEffect(() => { setOpen(false); }, [pathname]);
     useEffect(() => {
         document.body.style.overflow = open ? 'hidden' : '';
     }, [open]);

@@ -66,7 +66,7 @@ export default function DashboardLayout() {
     const { pathname } = useLocation();
     const [open, setOpen] = useState(false);
 
-    useEffect(() => setOpen(false), [pathname]);
+    useEffect(() => { setOpen(false); }, [pathname]);
 
     const signOut = () => logout.mutate(undefined, { onSettled: () => navigate('/login') });
 
