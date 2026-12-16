@@ -13,6 +13,20 @@
     <meta property="og:image" content="{{ $meta['image'] }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="author" content="Arsène Djivoedo">
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => 'L\'Excellence',
+        'url' => url('/'),
+        'inLanguage' => ['fr', 'en'],
+        'creator' => [
+            '@type' => 'Person',
+            'name' => 'Arsène Djivoedo',
+            'jobTitle' => 'Développeur web full-stack',
+            'url' => 'https://arsenedjivoedo.vercel.app',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
